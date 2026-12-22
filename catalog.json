@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "modules": {
+    "goals": "目标与里程碑",
+    "tasks": "待办",
+    "builds": "构建与试玩",
+    "reviews": "反馈与审阅",
+    "links": "关联工作流",
+    "assets": "资产画廊",
+    "compare": "版本比较",
+    "installs": "工程接入记录",
+    "owners": "分工与交接",
+    "deps": "依赖与阻塞",
+    "budget": "工作量与预算",
+    "knowledge": "设计与项目知识",
+    "level": "关卡与规则编辑",
+    "checks": "验证记录",
+    "cases": "复现用例",
+    "versions": "工具版本",
+    "timeline": "时间轴对照",
+    "sessions": "讨论与续接",
+    "ideas": "候选比较",
+    "decisions": "决定与交接",
+    "questions": "研究问题",
+    "sources": "来源阅读",
+    "drafts": "论据与草稿"
+  },
+  "presets": {
+    "standard": {
+      "label": "通用项目标准版",
+      "modules": [
+        "goals",
+        "tasks",
+        "knowledge",
+        "reviews"
+      ]
+    },
+    "blank": {
+      "label": "空白组合",
+      "modules": []
+    },
+    "game-play": {
+      "label": "游戏／原型试玩／单人",
+      "modules": [
+        "goals",
+        "tasks",
+        "builds",
+        "reviews",
+        "links"
+      ],
+      "task": "从目标打开暗门讨论；领一张试玩卡，玩指定构建、提交批注、复验后核对里程碑。"
+    },
+    "game-art": {
+      "label": "游戏／内容制作／单人",
+      "modules": [
+        "assets",
+        "compare",
+        "reviews",
+        "installs"
+      ],
+      "task": "在游戏内尺寸比较两版信标，指定远景用途，核对已采用版本与包内版本。"
+    },
+    "game-team": {
+      "label": "游戏／内容制作／多会话",
+      "modules": [
+        "assets",
+        "compare",
+        "reviews",
+        "installs",
+        "tasks",
+        "owners",
+        "deps",
+        "budget"
+      ],
+      "task": "给信标安排美术半天、接入半天；美术交回 B 后解除接入阻塞，程序领取任务并返还安装凭据。用新增半天返工检验预算差额。"
+    },
+    "game-level": {
+      "label": "游戏／关卡调校／单人",
+      "modules": [
+        "builds",
+        "knowledge",
+        "level",
+        "checks"
+      ],
+      "task": "从暗门设计约定打开码头场景，调整触发范围，在指定试玩版本复验，记录脚本与实际范围。"
+    },
+    "software-fix": {
+      "label": "软件／缺陷修复／单人",
+      "modules": [
+        "tasks",
+        "cases",
+        "versions",
+        "checks",
+        "timeline"
+      ],
+      "task": "对指定工具版本运行同一份字幕用例，在时间轴核对修订前后起止时间，交回结果并更新问题。"
+    },
+    "software-release": {
+      "label": "软件／交付前回归／多会话",
+      "modules": [
+        "goals",
+        "tasks",
+        "cases",
+        "versions",
+        "checks",
+        "owners",
+        "deps"
+      ],
+      "task": "开发会话交回候选版，验证会话复跑零点与普通区间两例；失败时保持交付阻塞，修复、复验后更新里程碑。"
+    },
+    "brainstorm-solo": {
+      "label": "Brainstorm／想法探索／个人",
+      "modules": [
+        "sessions",
+        "ideas"
+      ],
+      "task": "从停在暗门提示问题的讨论续接，补一项候选并比较三种提示，把下次要判断的问题保存下来。"
+    },
+    "brainstorm-project": {
+      "label": "Brainstorm／决定交接／跨项目",
+      "modules": [
+        "sessions",
+        "ideas",
+        "decisions",
+        "links"
+      ],
+      "task": "将同一候选分别交给两个项目，核对一方试做、一方待定，并从项目入口回到同一原文。"
+    },
+    "research": {
+      "label": "研究／成稿审阅／单人",
+      "modules": [
+        "questions",
+        "sources",
+        "drafts",
+        "reviews"
+      ],
+      "task": "从教学提示问题打开结论，回查三段观察，批注后交回修订并确认引用。"
+    }
+  },
+  "defaults": {
+    "game": "game-play",
+    "art": "game-art",
+    "software": "software-fix",
+    "brainstorm": "brainstorm-solo",
+    "research": "research"
+  }
+}

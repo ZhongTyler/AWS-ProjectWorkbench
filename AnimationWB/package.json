@@ -1,0 +1,15 @@
+{
+  "name": "workbench-motion-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "esbuild viewer.src.js --bundle --minify --outfile=viewer.js"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>项目工作台</title><link rel="stylesheet" href="/style.css"><link id="projectTheme" rel="stylesheet" href="/project-theme.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div>项目工作台</div><a href="/workspace" target="_blank" rel="noopener">工作总览 ↗</a><a href="#summary">项目概览</a><button id="refresh">刷新</button></header>
+<main>
+  <section class="mast">
+    <div><small id="preset"></small><h1 id="title">项目</h1></div>
+    <div class="actions"><button hidden id="nativeSource" aria-controls="nativeSourceView" aria-expanded="false">讨论原文</button><button hidden id="source">查看原项目与脑暴</button><button id="layout">编辑布局</button></div>
+  </section>
+  <details id="personalDrafts" hidden><summary>我的未交草稿</summary><ul></ul><label>从备份恢复草稿<input id="importDraft" type="file" accept=".json"></label></details>
+  <p id="connectionStatus" role="status" hidden></p>
+  <div id="notice" aria-live="polite"></div>
+  <section class="content" id="nativeSourceView" hidden aria-label="Brainstorm 讨论原文"></section>
+  <section class="content" id="sourceView" hidden></section>
+  <section id="permalink" hidden aria-label="引用的原版本"></section>
+  <div class="workspace" id="workspace">
+    <nav aria-label="工作模块" id="nav"></nav>
+    <section class="content">
+      <div class="bar"><h2 id="heading">工作项</h2><button id="add">新建</button></div>
+      <section id="handoff" hidden></section><section id="captionFix" hidden></section><section id="harborDesk" hidden></section><section id="captionDesk" hidden></section><section id="discussionDesk" hidden></section>
+      <section id="levelDesk" hidden></section><section id="teamDesk" hidden></section><section id="beaconDesk" hidden></section>
+      <section id="researchDesk" hidden></section><section id="lab" hidden></section><div id="rows"></div>
+    </section>
+    <section class="editor" id="editor" hidden>
+      <div class="bar"><h2>事项详情</h2><button id="close">收起</button></div>
+      <form id="form">
+        <label>标题<input id="name" required maxlength="160"></label><label>负责人<input id="owner"></label>
+        <label for="state">状态</label><select id="state"></select>
+        <label>说明与交回结果<textarea id="note" rows="6"></textarea></label><small id="rev"></small> <small id="draftStatus" role="status"></small><button id="exportDraft" type="button" hidden>下载离线草稿</button>
+        <div class="actions"><button type="submit">保存</button><button type="button" id="compare" hidden>对照最新版本</button></div>
+        <pre id="diff" hidden></pre>
+      </form>
+      <section id="materialEditor" hidden></section>
+    </section>
+  </div>
+  <section id="summary"><div class="bar"><h2>项目概览</h2><a href="#workspace">返回当前工作</a></div><section id="overview" aria-label="模块概览"></section></section>
+  <dialog id="layoutDialog" aria-labelledby="layoutTitle"><h2 id="layoutTitle">编辑首页布局</h2><div id="layoutControls"></div></dialog>
+</main>
+</body></html>

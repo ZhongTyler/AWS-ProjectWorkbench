@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src blob: data:;img-src blob: data:;style-src 'unsafe-inline';script-src 'self'">
+<title>动作审阅 · AnimationWB</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;padding:0 4%;max-width:1250px;background:#10191c;color:#ecf3ee;font:16px/1.6 system-ui}h1{margin:.25em 0}small{color:#80e2c6;letter-spacing:.16em}main,footer,nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0}article{flex:1;min-width:min(320px,100%);padding:14px;border:1px solid #3c5154;border-radius:14px;background:#192529}canvas,select,textarea{display:block;width:100%}canvas{aspect-ratio:1.4;touch-action:none}input,button,select,textarea,summary{font:inherit;accent-color:#87e8cd}button,select,textarea{background:#29393f;border:1px solid #567271;border-radius:8px;padding:8px;color:inherit}button,summary{cursor:pointer}button:hover,button:first-child{background:#91ead0;color:#102622}input[type=range]{flex:1;min-width:100px}output{color:#91ead0}li{overflow-wrap:anywhere}
+</style>
+<small>ANIMATION WB　/　LOCAL REVIEW</small><h1>动作对照</h1>
+<p>先看两个小方块如何起跳和落地。拖动时间轴定位，拖动画面旋转视角。两侧按相同秒数播放，短动作停在末帧。</p>
+<label>项目名 <input id="project" placeholder="交接时标识项目"></label>
+<label>导入自包含的 GLB 动作文件（可多选） <input id="load" type="file" multiple accept=".glb"></label>
+<output id="status" role="status"></output>
+<details><summary>动作库 · 按名称或摘要查找</summary><input type="search" id="search" placeholder="搜索动作"><div id="library"></div></details>
+<main><article>A　参考<select aria-label="参考动作"></select></article><article>B　对照<select aria-label="对照动作"></select></article></main>
+<nav><button id="play">暂停</button><button id="back">− 1/60 秒</button><button id="next">+ 1/60 秒</button><input id="time" aria-label="时间" type="range" min="0" step=".001"><output id="at"></output></nav>
+<textarea id="note" placeholder="在这一刻，哪个动作需要调整？"></textarea>
+<footer><button id="mark">记录两侧版本与时刻</button><button id="save">导出审阅记录</button></footer>
+<ol></ol><p>导出的审阅记录只含项目名、文件名、版本摘要、动作编号、时刻和意见。接收人载入相同模型后可定位旧版。意见不代表项目已采用。</p>
+<details open><summary>保存与继续</summary><p>关闭页面前保存本地库。库文件包含模型原件，请只分享有权分发的内容。</p>
+<button id="archive">保存动作库（含模型）</button> <label>合入动作库或审阅记录 <input id="restore" type="file" accept=".json"></label></details>
+<script src="viewer.js"></script></html>

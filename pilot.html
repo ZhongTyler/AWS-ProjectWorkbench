@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script><title>项目工作台</title><link rel="stylesheet" href="/pilot.css"><link rel="stylesheet" href="/pilot-detail.css">
+</head><body>
+<header class="mast"><div class="wrap">
+ <a class="signature" href="/pilot" id="brand"></a>
+ <nav aria-label="项目导航" id="tabs"></nav>
+ <div class="topTools"><a id="ownerLink" class="primary" hidden></a><button hidden id="briefBtn"></button><button id="refresh" data-icon="refresh" data-hint="refresh"></button>
+ <button class="primary" id="quick" hidden></button></div>
+</div></header>
+<div id="freshness" class="wrap" role="status" hidden><span></span><button id="renew"></button></div>
+<p id="notice" role="status" aria-live="polite" hidden></p>
+<main class="wrap" id="surface" tabindex="-1"><p class="loading">正在读取…</p></main>
+<dialog class="pop" id="pop" aria-labelledby="popTitle"><header><h2 id="popTitle"></h2><button data-close data-icon="close" data-hint="close"></button></header><div id="dialogBody"></div><p id="fault" role="alert" hidden></p></dialog>
+<section id="player" hidden>
+ <header><button id="closeGame" data-icon="back" data-t="exitPlay"></button><span id="build"></span>
+ <button id="notes" data-icon="note" data-t="windNotes"></button><button id="fullGame" data-icon="maximize" data-hint="fullscreen"></button></header>
+ <div id="host"></div>
+</section>
+<script type="module" src="/pilot.js"></script></body></html>

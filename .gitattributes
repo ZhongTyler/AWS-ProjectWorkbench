@@ -1,0 +1,4 @@
+# Published byte inventories use the committed bytes. Generated text uses LF.
+* -text
+AnimationWB/viewer.js -diff
+AnimationWB/desk/app.js -diff

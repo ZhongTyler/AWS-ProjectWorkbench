@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#102038,#336469 64%,#0d3445 64%);font:17px/1.65 system-ui;color:white;text-align:center}main{width:min(96%,620px)}button{width:28%;border:none;border-radius:45% 45% 10px 10px;background:linear-gradient(#9c6950,#4b3b38);color:white;padding:40px 0 10px;margin:4px;font:inherit;cursor:pointer}button.lit{box-shadow:0 -12px 20px #fedb80;background:linear-gradient(#ffdf88,#684941)}#hint{color:#ffe699;letter-spacing:4px}
+</style><main><small>18:30　/　北码头</small><h1>雾港信号</h1><p id="hint">灯塔依次照亮　东 · 北 · 西</p><p>按同样的顺序轻敲三道闸门。</p><div id="doors"><button>西</button><button>北</button><button>东</button></div><p id="state" role="status">等候信号</p></main>
+<script>
+let n=0;const doors=document.querySelector('#doors'),statusLine=document.querySelector('#state');
+doors.onclick=e=>{if(e.target.tagName!=='BUTTON')return;if(e.target.textContent!=='东北西'[n]){n=0;for(const b of doors.children)b.className='';statusLine.textContent='信号断了。再试一次。';return}e.target.className='lit';statusLine.textContent=++n===3?'暗门开了，船靠岸了！':'收到第 '+n+' 次回声';if(n===3)for(const b of doors.children)b.disabled=true};
+</script></html>

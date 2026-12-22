@@ -1,0 +1,31 @@
+{
+  "contract": 1,
+  "modules": [
+    {
+      "id": "project.screenings",
+      "label": "试映场次",
+      "version": 1,
+      "dataVersion": 1,
+      "source": "project-records",
+      "view": "cards",
+      "actions": [
+        "read",
+        "save"
+      ],
+      "requires": [
+        "tasks"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "project.ink",
+      "label": "试映室",
+      "version": 1,
+      "paper": "#f3f7fa",
+      "ink": "#172b41",
+      "edge": "#3a596d"
+    }
+  ],
+  "defaultTheme": "project.ink"
+}

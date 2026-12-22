@@ -1,0 +1,233 @@
+/* Capture, comparison and decision history. */
+.bsNotebook,.bsWorkshop{width:min(100%,990px);margin:0 auto;min-width:0}
+.bsHeadline{margin-bottom:18px}
+.bsNoteNav{margin:18px 0 10px;gap:16px}
+.bsNoteNav .bsSearch{width:min(390px,44%);max-width:100%}
+#bsBySense{flex:none;padding:4px;background:transparent;border:0;color:var(--accent);font-size:13px}
+.bsCompose{background:white;display:grid;gap:5px;border:1px solid #c4d7d1;border-radius:13px;padding:16px 19px 13px;box-shadow:var(--shadow)}
+body[data-role=ideas] .bsCompose textarea{line-height:1.75;padding:0;border:0;resize:vertical;min-height:52px;max-height:45vh;font-size:16px;background:transparent;border-radius:0}
+.bsCompose .bsPlain{margin-left:-7px}
+.bsExpanded{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:15px;margin:6px 0}
+.bsExpanded label{font-size:13px;color:var(--dim)}
+.bsExpanded input,.bsExpanded select{margin-top:6px}
+.bsExpanded select{max-width:100%}
+.bsCaption{color:var(--accent)}
+.bsMatches{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bsMatches button.ref{font-size:13px}
+.bsCompose .bsSaveRow{align-items:center}
+.bsCompose .bsSaveRow button.primary{min-width:84px}
+.bsInline button{flex-shrink:0}
+#bsBody.grouped{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.bsFeed{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bsGroups{display:flex;flex-direction:column;gap:5px;position:sticky;top:18px;max-height:70vh;overflow:auto}
+body[data-role=ideas] .bsGroups button{width:100%;display:flex;justify-content:space-between;text-align:left;border:0;background:transparent;padding:10px 13px;gap:12px;min-height:42px}
+body[data-role=ideas] .bsGroups button[aria-pressed=true],body[data-role=ideas] .bsGroups button:hover{background:#dfebe7;color:var(--accent)}
+.bsGroupTitle{padding:6px 0 10px}
+.bsGroupTitle h2{font-size:21px}
+.bsAnswer{border-left:3px solid var(--accent);padding:12px 18px;margin:14px 0 0;color:var(--fg2)}
+.bsAnswer b,.bsLinkLine,.bsTags{color:var(--dim)}
+.bsAnswer p{padding:4px 0 6px;white-space:pre-wrap}
+.bsNote,.bsCandidate,.bsSavedChoice,.bsDirections article,.bsAnalysis,#decision,.bsStarter{border:1px solid var(--rule);border-radius:13px;background:white;box-shadow:var(--shadow);padding:18px 23px;min-width:0}
+.bsNote{padding:12px 23px}
+.bsNote.checked,.bsNote.spotlight{border-color:#8dbcb3}
+.bsNote.checked{box-shadow:inset 3px 0 0 var(--accent);background:#fcfffd}
+.bsNoteHead{gap:12px;margin-bottom:6px}
+body[data-role=ideas] .bsPick{display:inline-flex;align-items:center;gap:12px;flex-flow:row;cursor:pointer;min-height:40px;font-size:14px;color:var(--accent);font-weight:600;flex:1}
+.bsNoteHead .bsStar{margin-right:0}
+.bsNoteHead time,.bsSavedChoice time{font-size:13px;white-space:nowrap}
+.bsRevision{white-space:nowrap;font-size:12px;color:var(--dim)}
+.bsNote h3{font-size:17px;margin-bottom:7px}
+.bsNote .bsOriginal,.bsFollow,.bsVersions p,.bsAttr p,.bsCandidate p,.bsAnswerBody p{white-space:pre-wrap;overflow-wrap:anywhere}
+.bsOriginal{font-size:16px;line-height:1.8}
+.bsFollow{font-size:15px;color:var(--dim);margin-top:8px}
+.bsLinkLine,.bsTags{flex-wrap:wrap;gap:8px;margin-top:9px}
+body[data-role=ideas] .bsTags button{min-height:30px;font-size:13px;padding:4px 9px;border:0;background:#ebf4f0;color:#315b50}
+body[data-role=ideas] .bsLinkLine button.ref{min-height:32px;padding:3px 0;font-size:13px}
+.bsVersions{margin-top:9px}
+.bsVersions section{margin-top:8px;border-left:2px solid #b4cbc3;padding:5px 14px}
+.bsVersions section h4{font-size:14px;color:var(--dim)}
+.bsVersions p{margin-top:7px;font-size:14px}
+.bsNoteTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;border-top:1px solid #ecf0ef;padding-top:6px}
+body[data-role=ideas] .bsNoteTools button{font-size:13px;min-height:37px;padding:6px 5px;gap:6px}
+.bsNoteTools button:first-child{margin-left:-4px}
+.bsNoteTools button:last-child{margin-left:auto}
+#bsSelection{position:sticky;bottom:13px;background:#173d39;box-shadow:0 6px 30px #0b2d3042;display:flex;align-items:center;gap:10px;color:white;padding:11px 17px;margin-top:18px;border-radius:12px;z-index:2}
+#bsSelection b{flex:none;font-size:14px}
+.bsChosen{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto}
+#bsSelection button{font-size:14px;flex-shrink:0}
+#bsSelection .bsChosen button{color:white;border:0;background:#31554f;min-height:34px;font-size:12px;padding:5px 8px}
+#bsSelection .bsPlain{color:#eef8f6}
+#bsSelection .bsPlain:hover{background:#31554f}
+#bsSelection .primary{background:#e1f5ea;color:#124d41;border:0}
+.bsStarter{padding-block:48px}
+.bsWorkshop .bsHeadline{margin-bottom:21px}
+.bsCandidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bsCandidates[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bsCandidates[data-count="1"]{grid-template-columns:1fr}
+.bsCandidate{padding:14px 20px 20px}
+.bsCandidate>div,.bsAttr{display:flex;align-items:center;gap:10px}
+.bsCandidate b{font-size:15px;flex:1;color:var(--dim)}
+.bsCandidate p{font-size:16px;margin-top:8px}
+.bsCandidate button.bsIcon{margin-right:-8px}
+.bsCandidate details{margin:10px 0 0}
+.bsLetter{display:inline-grid;place-items:center;width:27px;height:27px;flex:none;font-size:14px;font-weight:690;border-radius:8px;background:#dbede8;color:#145e51}
+:is(.bsCandidate,.bsAttr):nth-child(2) .bsLetter{color:#364d83;background:#e3ebfa}
+:is(.bsCandidate,.bsAttr):nth-child(3) .bsLetter{color:#854321;background:#f9e8da}
+:is(.bsCandidate,.bsAttr):nth-child(4) .bsLetter{color:#694896;background:#f1e7fb}
+.bsMainActions{margin:18px 0 8px;flex-wrap:wrap}
+.bsSendHint{font-size:13px}
+.bsAnalysis,.bsDirections,#decision{margin-top:22px}
+.bsAnalysis,#decision,.bsDirections article{padding:24px 26px}
+.bsAnalysis h2{font-size:20px;margin:13px 0 7px}
+.bsAnalysis h3,.bsAnswerBody h3{font-size:15px;margin:18px 0 6px}
+.bsAnalysis p,.bsDirections p,.bsAnswerBody p{font-size:15px;line-height:1.88}
+.bsAnalysis .bsInline{justify-content:space-between;padding-top:12px}
+.bsSup{font-weight:600}
+.bsCompact{margin-top:16px;padding:12px 16px;border-radius:9px;background:#f4f7f6}
+.bsCompact summary{font-weight:580}
+.bsCompact[open] summary{margin-bottom:12px}
+.bsCompact h4{margin:8px 0 5px}
+.bsAttr{align-items:flex-start}
+.bsAttr span{width:24px;height:24px;border-radius:7px;font-size:12px}
+.bsAttr p{line-height:1.66}
+.bsAngle{padding:14px 0}
+.bsAngle+.bsAngle{border-top:1px solid var(--rule)}
+.bsAngle h3{margin:0 0 12px;font-size:15px}
+.bsAngle>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}
+.bsDirections{padding-top:6px}
+.bsDirections article+article{margin-top:12px}
+.bsDirections h3{font-size:18px}
+.bsDirections p+p{margin-top:7px}
+.bsDirections article>.ref{margin-top:9px}
+.bsDirections .bsIndexTop h2{font-size:20px}
+#decision .bsIndexTop h2{font-size:19px}
+#decision .bsIndexTop{margin-bottom:10px}
+.bsOutcome{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+body[data-role=ideas] .bsOutcome .pair{padding:9px 14px;display:flex;flex-direction:row;gap:7px;border:1px solid #d1dcd7;border-radius:8px;align-items:center;min-height:42px;cursor:pointer}
+.bsOutcome label:has(:checked){background:var(--soft);color:var(--accent)!important;border-color:#8cb8af!important}
+#decision textarea{margin-top:6px;display:block;font-weight:410}
+#bsVerdict{display:grid;gap:13px;margin:20px 0}
+#decision .bsSaveRow{margin:18px 0 -5px;border-top:1px solid var(--rule);padding-top:12px}
+.bsSaved{margin-top:30px}
+.bsSaved h2{font-size:20px;margin:24px 0 14px}
+.bsDrafts{display:grid;gap:6px}
+.bsDrafts button{width:100%;justify-content:flex-start;text-align:left;padding:12px 18px}
+.bsDrafts button time{margin-left:auto;flex:none}
+.bsSavedChoice{margin-top:9px;padding:16px 20px}
+body[data-role=ideas] .bsSavedChoice>summary{font-size:15px;color:var(--ink);font-weight:600}
+.bsSavedChoice summary span{margin-right:13px}
+.bsSavedChoice time{font-weight:430}
+.bsAnswerBody{margin-top:16px;border-top:1px solid var(--rule);padding-top:2px}
+.bsAnswerBody>.bsInline{margin-top:13px}
+.bsAnswerBody .bsReach{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.bsReach button{margin-top:5px}
+@media(max-width:880px){
+ .bsCandidates[data-count="3"]{grid-template-columns:1fr}
+ .bsNoteNav .bsSearch{width:min(345px,50%)}
+ #bsBody.grouped{grid-template-columns:170px minmax(0,1fr)}
+ .bsNoteNav .bsScope{gap:0}
+ #bsSelection .bsChosen{display:none}
+ #bsSelection b{margin-right:auto}
+}
+@media(max-width:780px){
+ .bsNoteNav{align-items:stretch;flex-direction:column;gap:8px;margin:15px 0 13px}
+ .bsNoteNav .bsScope{margin:0}
+ .bsNoteNav .bsSearch{width:100%}
+ .bsNote,.bsCandidate,.bsAnalysis,.bsDirections article,#decision,.bsSavedChoice{padding:14px 16px}
+ #bsBody.grouped,.bsCandidates,.bsAngle>div{display:flex;flex-direction:column;gap:11px}
+ #bsBody.grouped .bsFeed{width:100%}
+ .bsGroups{position:relative;top:0;max-width:100%;overflow:auto;flex-direction:row;white-space:nowrap}
+ body[data-role=ideas] .bsGroups button{width:auto;flex:none;max-width:87vw;white-space:normal}
+ .bsNoteHead{gap:8px}
+ .bsNoteHead time{font-size:12px}
+ .bsNoteTools{gap:4px 10px}
+ .bsNoteTools button:last-child{margin-left:0}
+ #bsSelection{flex-wrap:wrap;gap:4px;padding:9px 11px;bottom:6px}
+ body[data-role=ideas] #bsSelection button{font-size:13px;padding:5px 8px}
+ #bsSelection b{font-size:13px}
+ .bsMainActions{gap:7px}
+ .bsMainActions button,.bsOutcome label{flex-grow:1;justify-content:center}
+ body[data-role=ideas] .bsMainActions button{padding:7px 10px}
+ .bsCompose{padding:14px}
+ .bsStarter{padding:36px 14px}
+ .bsStarter h2{font-size:19px}
+ .bsDrafts button{padding:10px 14px}
+ .bsDrafts button time{display:none}
+ #decision .bsSaveRow{margin:14px 0 0}
+ .bsHeadline h1{font-size:23px}
+ .bsCompose textarea{max-height:38vh}
+ .bsHeadline button.bsPlain{padding-right:0}
+ .bsWorkshop .bsHeadline{margin-bottom:13px}
+}
+@media(max-width:380px){
+ body[data-role=ideas] .bsNoteNav .bsScope button{padding:6px;font-size:13px}
+ body[data-role=ideas] #bsSelection button{padding:5px}
+}
+
+
+/* Keep instructional and maintenance details out of the reading column. */
+.bsText h2{border-top:0;padding:0;margin-top:19px}
+.bsAfter h3,.bsQuestion h3,.bsNote h3,.bsDirections article h3{margin-top:0;padding-top:0}
+body[data-role=ideas] #notice:not(.error){position:fixed;z-index:8;top:auto;bottom:25px;left:50%;transform:translateX(-50%);pointer-events:none}
+body[data-role=ideas]:has(#bsSelection:not([hidden])) #notice:not(.error){bottom:98px}
+body[data-role=ideas] .bsPick{flex:none;padding:4px;width:29px;margin-left:-4px}
+body[data-role=ideas] .bsNoteHead .bsTopicTag{padding-left:1px;margin:0 auto 0 -6px;text-align:left;justify-content:start;min-width:0}
+.bsNoteTools{padding-top:3px;position:relative}
+.bsTools{margin:0 0 0 auto;min-width:62px;text-align:center}
+body[data-role=ideas] .bsTools summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;font-size:13px;border-radius:7px}
+.bsTools summary:after{content:"";display:block;width:5px;height:5px;margin:-4px 2px 0 0;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
+.bsTools summary:hover,.bsTools[open] summary{background:var(--soft)}
+.bsTools div{position:absolute;right:-7px;bottom:42px;display:grid;text-align:left;gap:2px;z-index:2;background:white;min-width:160px;max-width:94%;padding:5px;border:1px solid var(--rule);border-radius:10px;box-shadow:0 5px 22px #19352f20}
+body[data-role=ideas] .bsTools div button{margin:0;justify-content:flex-start;font-size:14px;padding:9px 12px}
+.bsTools small{padding:8px 12px;font-size:12px;color:var(--dim)}
+.bsNoteHead{gap:8px}
+.bsCandidates .bsCandidate p{line-height:1.8}
+.bsFork{border-left:3px solid #accfc6;padding-left:14px;color:var(--fg2)}
+.bsGroups #findTopic{padding:7px 10px;font-size:14px;margin-bottom:8px}
+@media(max-width:780px){
+ .bsGroups #findTopic{width:126px;min-width:126px;margin:0}
+ body[data-role=ideas] .bsPick{min-height:42px}
+ .bsNoteTools{gap:7px}
+ body[data-role=ideas] .bsNoteTools .bsPlain,body[data-role=ideas] .bsNoteTools .ref,body[data-role=ideas] .bsTools summary{min-height:42px}
+ .bsNoteHead time{font-size:12px}
+}
+
+.bsSeeds{margin-top:18px}
+.bsSeeds .bsIndexTop{margin:6px 0 14px;align-items:center;gap:12px}
+.bsSeeds .bsIndexTop h2{font-size:18px}
+.bsSeeds .bsIndexTop a{display:flex;flex-shrink:0;align-items:center;gap:4px}
+.bsSamplesGrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-role=ideas] .bsSamplesGrid button{color:var(--ink);text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;justify-content:flex-start;white-space:normal;padding:21px;border-color:var(--rule);border-radius:13px}
+.bsSamplesGrid button .bsArt{width:56px;height:53px;margin:0 0 2px}
+.bsSamplesGrid button b{font-size:16px}
+.bsSamplesGrid button span,.bsLead{font-size:15px;line-height:1.73;color:var(--dim);font-weight:450}
+.bsSamplesGrid button small{color:var(--accent);font-weight:570;display:flex;align-items:center;gap:4px;padding-top:8px;margin-top:auto}
+.bsLead{margin:-6px 0 26px}
+.bsReceipts{display:block;margin-top:8px;font-size:13px;font-weight:500;color:var(--accent)}
+.bsReceipts b{font-weight:500;display:inline-block;margin:0 16px 4px 0}
+.bsReceipts:empty{display:none}
+@media(max-width:780px){
+ .bsSamplesGrid{grid-template-columns:1fr;gap:10px}
+ body[data-role=ideas] .bsSamplesGrid button{display:grid;grid-template-columns:48px 1fr;gap:3px 13px;padding:15px;align-items:start}
+ .bsSamplesGrid button .bsArt{width:48px;height:48px;grid-row:1/4}
+ .bsSamplesGrid button small{padding-top:4px}
+ .bsSeeds .bsIndexTop h2{font-size:16px}
+ .bsSeeds .bsIndexTop a{font-size:13px}
+}
+#bsSelection .bsShort{display:none}
+#bsSelection .bsChosen button{flex:0 1 auto;min-width:0}
+#bsSelection .bsChosen button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bsSelection .bsChosen svg{flex:none}
+body[data-role=ideas] .bsTopicTag{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:470px){
+ #bsSelection .bsShort{display:inline}
+ #bsSelection .bsLong{display:none}
+ body[data-role=ideas] #bsSelection button{min-height:39px;min-width:42px}
+ .bsNoteHead{gap:6px}
+ .bsNoteHead time{display:none}
+ .bsNoteHead .bsStar{flex:none}
+}
+.bsVersionPick {background:#f9f2e6;padding:6px 10px;color:#71492e;border-radius:8px;margin:0 0 7px;font-size:14px}
+.bsHistorical{white-space:pre-wrap;overflow-wrap:anywhere}
+.bsSmallTime{display:none}
+@media(max-width:470px){.bsSmallTime{display:inline-block}}

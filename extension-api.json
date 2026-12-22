@@ -1,0 +1,18 @@
+{
+  "contract": 1,
+  "dataVersions": [
+    1
+  ],
+  "sources": [
+    "project-records"
+  ],
+  "views": [
+    "list",
+    "cards"
+  ],
+  "actions": [
+    "read",
+    "save"
+  ],
+  "themeVersion": 1
+}
