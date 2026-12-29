@@ -32,9 +32,23 @@ node cli.mjs serve ../my-project
 
 从首页进入[动作室](AnimationWB/README.md)，使用支持 WebGL 2 的浏览器。可用 `node demo-gallery.mjs ../my-reviews ../walk.glb ../run.glb` 加载可信的自包含动画。保留原文件，再次启动时提供同样的文件，才能恢复对应的意见。
 
+## 按需查询工作台命令
+
+[0.2.0 更新与恢复](docs/releases/0.2.0.md) · [完整用法](agent-capabilities.md)
+
+从已安装项目的根目录运行以下命令。先看能读什么，需要写入时再核对具体命令、当前版本和授权。
+
+~~~sh
+node workbench/start.mjs capabilities . --read-only
+node workbench/start.mjs capabilities . --summary
+node workbench/start.mjs capabilities . --command feedback-return
+~~~
+
+依次返回可用的读取命令及用法、主命令摘要和指定命令的详情。旧实例可能忽略参数，缺少 `view` 时按完整清单处理。查询不会执行目标命令。
+
 ## 更新和恢复
 
-这是首个公开预览。更换模块前备份项目和旧包。运行 `node cli.mjs upgrade-plan ../my-project` 查看实例差异，存在冲突时保留现场。按预览中的 revision 与 target 执行 `node cli.mjs upgrade ../my-project REVISION TARGET`。回退用 `node cli.mjs rollback ../my-project CURRENT_REVISION`，回退运行文件不撤销项目意见。没有旧运行版本时从备份恢复。
+更新 AWS 模块不会自动升级项目内的运行文件。更换模块前备份项目和旧包。运行 `node cli.mjs upgrade-plan ../my-project` 查看实例差异，存在冲突时保留现场。按预览中的 revision 与 target 执行 `node cli.mjs upgrade ../my-project REVISION TARGET`。回退用 `node cli.mjs rollback ../my-project CURRENT_REVISION`，回退运行文件不撤销项目意见。没有旧运行版本时从备份恢复。
 
 ## 可选协作
 

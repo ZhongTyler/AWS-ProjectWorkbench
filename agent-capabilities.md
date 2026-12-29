@@ -24,3 +24,11 @@
 原目录用`workspace-directory 项目 来源ID`只读定位；显式`workspace-open-directory 项目 来源ID`标为local_open，只在Windows声明支持。它与business_write分开，不授予原项目修改权限。只有收到该本机打开动作的要求时才调用，不能为读取路径自动打开窗口；普通capabilities和health不启动资源管理器。
 
 来源登记及迁移另见 `sourceManagement` schema1扩展：transport=installed_cli，预览为read，应用为source_configuration_write。命令只更新宿主登记与请求回执，不移动文件、不写原资料，也不因supported而获得目录搬迁授权。输入与恢复见native-sources.md。
+
+## 按需查阅
+
+从已更新的实例运行 `node workbench/start.mjs capabilities . --summary`，列出所有主命令、影响、支持情况和模块限制。用 `node workbench/start.mjs capabilities . --command feedback-return` 查询完整名称。来源配置命令的详情以 name 指向独立的 sourceManagement，仍只走安装版 CLI。
+
+不加参数或使用原 HTTP 接口可读完整清单。旧版可能忽略参数，缺少 view 时按完整清单核验。跨次查询需核对项目、运行版本和来源修订，临时来源以原服务为准。supported 不代表获准执行，not_probed 表示尚未探测，遇未知影响停止执行。
+
+只知道要查什么时，运行 `node workbench/start.mjs capabilities . --read-only`。确认 view 为 read-only，再从 commands 读取中文说明和参数。来源管理命令在此视图中省略，空数组不表示实例缺少管理能力。来源与模块权限仍按原声明解释。旧版若返回无 view 的完整清单，先按原合同校验 schema、身份、来源和全部影响类型，再仅取主 commands 中 supported 严格为 true 且 effect 为 read 的项。遇不兼容或未知类型停止，勿自动调用。需要完整权限或配置入口时去掉选项。

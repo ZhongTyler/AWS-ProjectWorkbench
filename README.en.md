@@ -10,7 +10,11 @@ For a new project run `node cli.mjs plan ../my-project --need "管理目标与�
 
 Use `node desk.mjs ../my-project SOURCE_ID` with a registered read-only html-demo source on game-play or an owned brainstorm source on brainstorm-project. Add `--project` for a developer view of registered game documents, decisions and project status. Omit it for spoiler-gated playtesting. Missing builds disable play while keeping documents available. Sample milestones and motion sets stay separate. For the [motion studio](AnimationWB/README.md), run `node demo-gallery.mjs ../reviews ../walk.glb`. Bring the same files when reopening saved notes. WebGL 2 is required.
 
-First preview. Back up the project and previous package. Inspect `node cli.mjs upgrade-plan ../my-project`, resolve conflicts, then use `node cli.mjs upgrade ../my-project REVISION TARGET`. Use `node cli.mjs rollback ../my-project CURRENT_REVISION` to restore a previous runtime. Restore project data separately from backup.
+[0.2.0 release and recovery](docs/releases/0.2.0.md) · [Command reference](agent-capabilities.md)
+
+From an installed project root, run `node workbench/start.mjs capabilities . --read-only` for supported read commands and their arguments. Use `--summary` for the main command list or `--command feedback-return` for one exact name. Check the returned view. An older runtime may ignore the flags and return the full list. Discovery grants no permissions and runs no target command.
+
+Updating the AWS module leaves project runtimes in place. Back up the project and previous package. Inspect `node cli.mjs upgrade-plan ../my-project`, resolve conflicts, then use `node cli.mjs upgrade ../my-project REVISION TARGET`. Use `node cli.mjs rollback ../my-project CURRENT_REVISION` to restore a previous runtime. Restore project data separately from backup.
 
 ## Optional connections
 

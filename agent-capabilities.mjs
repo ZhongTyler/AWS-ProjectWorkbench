@@ -64,3 +64,27 @@ export function validateAgentCapabilities(result,config){
  for(const row of result.commands.filter(row=>row.effect==='business_write')){if(!Array.isArray(row.requiresModules))throw new Problem(409,'Agent写动作缺少原模块约束');const supported=row.command==='workspace-atlas-review'?result.sources.some(source=>source.actions?.includes('workspace-atlas-review')):row.command==='save'?result.modules.some(module=>module.write):row.requiresModules.every(id=>config.modules.includes(id)&&moduleCanWrite(config,id));if(row.supported!==supported)throw new Problem(409,'Agent写动作与当前模块约束不一致');}
  return true;
 }
+
+export function capabilityView(root,args=[]){
+ const full=agentCapabilities(root);
+ if(!args.length)return full;
+ const {commands,recordInterface,...identity}=full;
+ const [mode,name]=args;
+ if(mode==='--read-only'&&args.length===1){
+  const {sourceManagement,sources,...scope}=identity;
+  return {...scope,view:'read-only',fallback:'capabilities',
+   sourceManagement:{...sourceManagement,commands:[]},
+   sources:sources.map(({writes,actions,writeEntry,...source})=>source),
+   commands:commands.filter(row=>row.supported===true&&row.effect==='read')};
+ }
+ if(mode==='--summary'&&args.length===1){
+  return {...identity,view:'summary',commands:commands.map(({command,effect,supported,requiresModules})=>
+   ({command,effect,supported,...(requiresModules?{requiresModules}:{})}))};
+ }
+ if(mode!=='--command'||args.length!==2||!name)throw new Problem(400,'请选择 --read-only、--summary 或 --command 完整命令名');
+ const command=commands.find(row=>row.command===name);
+ if(command)return {...identity,view:'detail',command,recordInterface};
+ const management=full.sourceManagement.commands.find(row=>row.command===name);
+ if(management)return {...identity,view:'sourceManagement',name,management};
+ throw new Problem(404,'未找到该命令，请查阅完整能力清单');
+}

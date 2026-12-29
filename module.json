@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "project-workbench",
   "name": "ProjectWorkbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": "https://github.com/ZhongTyler/AWS-ProjectWorkbench.git",
   "payload": ".",
   "entrypoints": {

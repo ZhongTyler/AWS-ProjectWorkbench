@@ -9,7 +9,7 @@ import {acknowledgeDelivery} from './delivery-status.mjs';
 import {registeredWorkspaceSources,planWorkspaceSources,applyWorkspaceSources} from './workspace-registry.mjs';
 import {discoverWorkspace} from './workspace-discovery.mjs';
 import {ownerGoalReader} from './owner-goal.mjs';
-import {agentCapabilities} from './agent-capabilities.mjs';
+import {capabilityView} from './agent-capabilities.mjs';
 import {planWorkspaceSourceMove,applyWorkspaceSourceMove} from './workspace-source-move.mjs';
 import {registeredDirectory,directoryOpener} from './workspace-directory.mjs';
 import {workspaceObservations} from './workspace-observations.mjs';
@@ -43,7 +43,7 @@ function discussionOptions(args){
 }
 const print=value=>console.log(JSON.stringify(value,null,2));
 try{
-  if(cmd==='capabilities')print(agentCapabilities(root));
+  if(cmd==='capabilities')print(capabilityView(root,args));
   else if(cmd==='catalog')print(dir&&existsSync(join(root,'workbench/instance.json'))?projectCatalog(catalog,loadConfig(root)):catalog);
   else if(cmd==='extensions-plan'||cmd==='extensions-apply'){
     const proposal=JSON.parse(readFileSync(args[0],'utf8').replace(/^\uFEFF/,''));
